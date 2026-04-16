@@ -1,0 +1,122 @@
+.services {
+  padding: 120px 48px;
+  background: var(--white);
+}
+
+.services-header {
+  margin-bottom: 72px;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--green-mid);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.section-title em {
+  font-style: normal;
+  color: var(--green-mid);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+}
+
+.service-card {
+  background: var(--cream);
+  padding: 52px 44px;
+  position: relative;
+  overflow: hidden;
+  transition: background var(--transition), transform var(--transition);
+  cursor: default;
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 0;
+  background: var(--green-bright);
+  transition: height var(--transition-slow);
+}
+
+.service-card:hover {
+  background: var(--green-mist);
+}
+
+.service-card:hover::before {
+  height: 100%;
+}
+
+.service-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--green-bright);
+  display: block;
+  margin-bottom: 20px;
+}
+
+.service-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--ink);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.service-desc {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+  margin-bottom: 24px;
+  max-width: 380px;
+}
+
+.service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  background: var(--white);
+  color: var(--green-deep);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--green-light);
+}
+
+.service-arrow {
+  font-size: 1.4rem;
+  color: var(--green-mid);
+  transition: transform var(--transition);
+}
+
+.service-card:hover .service-arrow {
+  transform: translateX(8px);
+}
+
+@media (max-width: 768px) {
+  .services { padding: 80px 24px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .service-card { padding: 40px 28px; }
+}

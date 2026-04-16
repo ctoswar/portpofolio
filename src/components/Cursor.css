@@ -1,0 +1,54 @@
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform;
+  transition-property: opacity, width, height, border-color, background;
+}
+
+/* Hide cursor elements over form fields */
+.cursor-dot.hidden,
+.cursor-ring.hidden {
+  opacity: 0 !important;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--green-neon);
+  border-radius: 50%;
+  margin-left: -4px;
+  margin-top: -4px;
+  transition: width 0.2s, height 0.2s, background 0.2s, opacity 0.15s;
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--green-bright);
+  border-radius: 50%;
+  margin-left: -18px;
+  margin-top: -18px;
+  opacity: 0.6;
+  transition: width 0.3s, height 0.3s, opacity 0.15s, border-color 0.3s;
+}
+
+.cursor-dot.hovered {
+  width: 12px;
+  height: 12px;
+  background: var(--green-bright);
+  margin-left: -6px;
+  margin-top: -6px;
+}
+
+.cursor-ring.hovered {
+  width: 56px;
+  height: 56px;
+  margin-left: -28px;
+  margin-top: -28px;
+  border-color: var(--green-neon);
+  opacity: 1;
+}

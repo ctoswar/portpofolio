@@ -1,0 +1,28 @@
+.marquee-wrapper {
+  background: var(--ink);
+  padding: 18px 0;
+  overflow: hidden;
+  width: 100%;
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  width: max-content;
+  animation: marquee 22s linear infinite;
+}
+
+.marquee-item {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--green-bright);
+  white-space: nowrap;
+}
+
+.marquee-dot {
+  color: var(--green-neon);
+  font-size: 1rem;
+}
