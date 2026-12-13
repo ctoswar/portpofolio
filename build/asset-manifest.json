@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/static/css/main.d0659def.css",
+    "main.js": "/static/js/main.01339c4d.js",
+    "static/js/966.21f56e44.chunk.js": "/static/js/966.21f56e44.chunk.js",
+    "static/js/686.4a7021d1.chunk.js": "/static/js/686.4a7021d1.chunk.js",
+    "index.html": "/index.html"
+  },
+  "entrypoints": [
+    "static/css/main.d0659def.css",
+    "static/js/main.01339c4d.js"
+  ]
+}
