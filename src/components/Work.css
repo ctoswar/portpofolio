@@ -1,213 +1,159 @@
 .work {
-  padding: 120px 48px;
+  padding: clamp(88px, 10vw, 144px) 7vw;
   background: var(--cream);
 }
 
+.work-header,
+.projects-list,
+.work-cta {
+  width: min(1120px, 100%);
+  margin-inline: auto;
+}
+
 .work-header {
-  margin-bottom: 64px;
+  margin-bottom: 48px;
+}
+
+.work-header .section-title {
+  font-size: clamp(2.6rem, 5vw, 4.2rem);
+}
+
+.work-sub {
+  margin-top: 15px;
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+  line-height: 1.65;
 }
 
 .projects-list {
-  border-top: 1px solid rgba(26, 74, 58, 0.15);
+  border-top: 1px solid rgba(26, 74, 58, 0.28);
 }
 
 .project-row {
   display: grid;
-  grid-template-columns: 120px 1fr auto;
-  align-items: center;
-  gap: 32px;
-  padding: 36px 0;
-  border-bottom: 1px solid rgba(26, 74, 58, 0.15);
+  grid-template-columns: 90px minmax(0, 1fr) max-content;
+  align-items: start;
+  gap: clamp(20px, 3.5vw, 52px);
+  padding: 31px 16px;
+  border-bottom: 1px solid rgba(26, 74, 58, 0.23);
   transition: background var(--transition), padding var(--transition);
-  cursor: default;
 }
 
-.project-row.active {
-  background: var(--green-mist);
-  padding: 36px 24px;
-  border-radius: var(--radius-md);
-  border-color: transparent;
+.project-row:hover {
+  background: rgba(212, 245, 229, 0.46);
+  padding-inline: 24px;
 }
 
 .project-meta {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  align-items: center;
+  gap: 18px;
+  padding-top: 7px;
 }
 
 .project-num {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--green-bright);
-  letter-spacing: 0.1em;
+  color: var(--green-deep);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
-.project-cat {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--green-mid);
-  background: var(--white);
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-}
-
-.project-info {
-  max-width: 480px;
+.project-icon {
+  color: var(--green-deep);
 }
 
 .project-title {
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-size: clamp(1.55rem, 2.5vw, 2.2rem);
+  font-weight: 400;
   color: var(--ink);
-  margin-bottom: 8px;
-  transition: color var(--transition);
-}
-
-.project-row.active .project-title {
-  color: var(--green-deep);
+  line-height: 1.16;
+  margin: 0 0 8px;
 }
 
 .project-desc {
-  font-size: 0.9rem;
+  max-width: 650px;
+  color: var(--ink-soft);
+  font-size: 0.94rem;
   line-height: 1.7;
-  color: var(--ink-soft);
-  opacity: 0;
-  max-height: 0;
-  transition: opacity var(--transition), max-height var(--transition-slow);
-  overflow: hidden;
-}
-
-.project-row.active .project-desc {
-  opacity: 1;
-  max-height: 80px;
-}
-
-.project-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
-}
-
-.project-year {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--green-mid);
-  letter-spacing: 0.1em;
-}
-
-.project-preview {
-  width: 72px;
-  height: 72px;
-  border-radius: var(--radius-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-  transition: width var(--transition), height var(--transition), border-radius var(--transition);
-}
-
-.project-row.active .project-preview {
-  width: 100px;
-  height: 100px;
-  border-radius: var(--radius-lg);
-}
-
-.preview-dot {
-  position: absolute;
-  bottom: 8px;
-  right: 8px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-
-.work-sub {
-  font-size: 0.95rem;
-  color: var(--ink-soft);
-  margin-top: 12px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
 }
 
 .project-tech {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
-  opacity: 0;
-  max-height: 0;
-  overflow: hidden;
-  transition: opacity var(--transition), max-height var(--transition-slow);
-}
-
-.project-row.active .project-tech {
-  opacity: 1;
-  max-height: 40px;
+  gap: 7px;
+  margin-top: 15px;
 }
 
 .tech-badge {
+  padding: 5px 10px;
+  border: 1px solid rgba(26, 74, 58, 0.26);
+  color: var(--green-deep);
   font-family: var(--font-mono);
   font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  background: var(--green-deep);
-  color: var(--green-neon);
-  padding: 3px 10px;
-  border-radius: var(--radius-pill);
-}
-
-.project-links {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
 }
 
 .github-link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 9px;
+  margin-top: 5px;
+  padding: 9px 0 8px 12px;
+  color: var(--green-deep);
+  border-bottom: 1px solid rgba(26, 74, 58, 0.35);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--green-mid);
-  border: 1px solid var(--green-light);
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  opacity: 0;
-  transition: opacity var(--transition), background var(--transition), color var(--transition);
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+  transition: color var(--transition), border-color var(--transition);
 }
 
-.project-row.active .github-link {
-  opacity: 1;
+.github-link svg,
+.work-cta .btn-primary svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
 }
 
 .github-link:hover {
-  background: var(--green-deep);
-  color: var(--green-neon);
+  color: var(--ink);
   border-color: var(--green-deep);
 }
 
 .work-cta {
-  margin-top: 72px;
   display: flex;
   justify-content: center;
-  gap: 20px;
+  align-items: center;
+  gap: 28px;
   flex-wrap: wrap;
+  margin-top: 48px;
 }
 
-@media (max-width: 768px) {
-  .work { padding: 80px 24px; }
+@media (max-width: 760px) {
+  .work { padding: 84px 24px; }
   .project-row {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 12px 18px;
+    padding: 26px 8px;
   }
-  .project-right { flex-direction: row; align-items: center; }
-  .project-preview { width: 56px; height: 56px; }
+  .project-row:hover { padding-inline: 14px; }
+  .project-meta {
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+  }
+  .project-info { grid-column: 1 / -1; }
+  .github-link { grid-column: 1 / -1; justify-self: start; margin-top: 2px; padding-left: 0; }
+}
+
+@media (max-width: 420px) {
+  .work { padding-inline: 20px; }
+  .project-title { font-size: 1.55rem; }
+  .project-row { gap: 10px; }
 }

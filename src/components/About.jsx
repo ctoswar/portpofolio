@@ -5,14 +5,14 @@ const STATS = [
   { value: '10+', label: 'Projects Delivered' },
   { value: '2',   label: 'Passionate Creators' },
   { value: '100%', label: 'Client Satisfaction' },
-  { value: '1yrs', label: 'Building Together' },
+  { value: '1 yr', label: 'Building Together' },
 ];
 
 export default function About() {
   return (
     <section id="about" className="about">
       <div className="about-visual">
-        <ParticleField density={50} />
+        <ParticleField density={12} />
         <div className="about-logo-big">
           <span>CO</span>
           <span>digital</span>

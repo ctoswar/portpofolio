@@ -44,11 +44,21 @@
   justify-content: center;
 }
 
+.about-content .section-title {
+  line-height: 1.22;
+  margin-bottom: 26px;
+}
+
+.about-content .section-label {
+  margin-bottom: 18px;
+}
+
 .about-text {
   font-size: 1rem;
   line-height: 1.8;
   color: var(--ink-soft);
   margin-bottom: 20px;
+  max-width: 580px;
 }
 
 .about-text strong {
@@ -81,10 +91,11 @@
 
 .stat-label {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--green-mid);
+  color: var(--green-deep);
 }
 
 .team-cards {
@@ -132,9 +143,9 @@
 
 .team-role {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--green-mid);
-  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  color: var(--green-deep);
+  letter-spacing: 0.045em;
   text-transform: uppercase;
 }
 

@@ -9,8 +9,9 @@
 
 .section-label {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.2em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--green-mid);
   margin-bottom: 16px;
@@ -106,7 +107,7 @@
 }
 
 .service-arrow {
-  font-size: 1.4rem;
+  display: inline-flex;
   color: var(--green-mid);
   transition: transform var(--transition);
 }

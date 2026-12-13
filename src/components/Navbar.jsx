@@ -25,7 +25,7 @@ export default function Navbar() {
         <span className="logo-digital">digital</span>
       </a>
 
-      <ul className={`navbar-links ${menuOpen ? 'open' : ''}`}>
+      <ul id="site-navigation" className={`navbar-links ${menuOpen ? 'open' : ''}`}>
         {NAV_LINKS.map(link => (
           <li key={link.label}>
             <a
@@ -47,7 +47,9 @@ export default function Navbar() {
       <button
         className={`burger ${menuOpen ? 'open' : ''}`}
         onClick={() => setMenuOpen(!menuOpen)}
-        aria-label="Toggle menu"
+        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+        aria-expanded={menuOpen}
+        aria-controls="site-navigation"
       >
         <span /><span /><span />
       </button>

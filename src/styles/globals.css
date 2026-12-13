@@ -40,18 +40,29 @@ body {
   background-color: var(--cream);
   color: var(--ink);
   overflow-x: hidden;
-  
 }
 
-/* ─── Restore native cursors on all interactive elements ─── */
 input, textarea                     { cursor: text    !important; }
 select, button, a, [role="button"]  { cursor: pointer !important; }
 input[type="checkbox"],
 input[type="radio"]                 { cursor: pointer !important; }
 
+section[id] {
+  scroll-margin-top: 84px;
+}
+
 a {
   color: inherit;
   text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--green-mid);
+  outline-offset: 4px;
 }
 
 img {
@@ -70,18 +81,6 @@ img {
 ::-webkit-scrollbar-thumb { background: var(--green-mid); border-radius: var(--radius-pill); }
 ::-webkit-scrollbar-thumb:hover { background: var(--green-bright); }
 
-/* ─── Dot particle animation ─── */
-@keyframes float-up {
-  0%   { transform: translateY(0)   scale(1);   opacity: 0.7; }
-  50%  { transform: translateY(-30px) scale(1.1); opacity: 1; }
-  100% { transform: translateY(-60px) scale(0.8); opacity: 0; }
-}
-
-@keyframes pulse-dot {
-  0%, 100% { transform: scale(1); opacity: 0.6; }
-  50%       { transform: scale(1.4); opacity: 1; }
-}
-
 @keyframes fade-in-up {
   from { opacity: 0; transform: translateY(40px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -97,12 +96,17 @@ img {
   to   { opacity: 1; transform: translateX(0); }
 }
 
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-
 @keyframes marquee {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

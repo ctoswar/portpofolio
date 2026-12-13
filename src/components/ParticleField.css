@@ -9,5 +9,5 @@
 .particle-dot {
   position: absolute;
   border-radius: 50%;
-  animation: pulse-dot infinite ease-in-out;
+  pointer-events: none;
 }

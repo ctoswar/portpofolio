@@ -8,21 +8,31 @@
 .marquee-track {
   display: flex;
   align-items: center;
-  gap: 40px;
   width: max-content;
   animation: marquee 22s linear infinite;
 }
 
+.marquee-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 40px;
+  padding-right: 40px;
+}
+
 .marquee-item {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.15em;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--green-bright);
   white-space: nowrap;
 }
 
 .marquee-dot {
-  color: var(--green-neon);
-  font-size: 1rem;
+  width: 5px;
+  height: 5px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--green-light);
 }
