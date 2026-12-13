@@ -1,3 +1,5 @@
+import { motion } from 'motion/react';
+import { ArrowUpRight } from 'lucide-react';
 import './Services.css';
 
 const SERVICES = [
@@ -49,7 +51,15 @@ export default function Services() {
                 <span className="tag" key={tag}>{tag}</span>
               ))}
             </div>
-            <div className="service-arrow">→</div>
+            <motion.span
+              whileHover={{ x: 4, y: -3 }}
+              whileFocus={{ x: 4, y: -3 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 16 }}
+              className="service-arrow icon-motion"
+              aria-hidden="true"
+            >
+              <ArrowUpRight size={22} strokeWidth={1.7} />
+            </motion.span>
           </div>
         ))}
       </div>

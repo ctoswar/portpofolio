@@ -1,118 +1,97 @@
-import { useState } from 'react';
+import { motion } from 'motion/react';
+import { Coffee, LockKeyhole, MessageCircle, ReceiptText, Trophy } from 'lucide-react';
+import { SiGithub } from 'react-icons/si';
 import './Work.css';
 
 const PROJECTS = [
   {
-    id: 1,
-    title: 'Hospital Appointment Scheduler',
-    category: 'Full Stack App',
-    year: '2024',
-    desc: 'A web-based hospital appointment scheduling system that streamlines patient booking, reduces wait times, and optimizes doctor availability management.',
-    color: '#1a4a3a',
-    accent: '#39ff88',
-    emoji: '🏥',
-    github: 'https://github.com/ctoswar/Hospital-Appoinment-Scheduler',
-    tech: ['HTML', 'CSS', 'JavaScript'],
+    id: '01',
+    title: 'Erlbrew POS',
+    desc: 'Tablet point of sale for Erlbrew Café with a kitchen board, inventory, payroll and a customer loyalty app.',
+    Icon: ReceiptText,
+    github: 'https://github.com/ctoswar/erlbrew-pos',
+    tech: ['React', 'TypeScript', 'Express', 'MySQL', 'Rust', 'Flutter'],
   },
   {
-    id: 2,
-    title: 'De Veritate',
-    category: 'Web Application',
-    year: '2024',
-    desc: 'A truth-seeking platform — built to explore, verify, and present information with clarity and integrity at its core.',
-    color: '#2d7a5f',
-    accent: '#a8edcb',
-    emoji: '🔍',
-    github: 'https://github.com/ctoswar/DE-VERITATE',
-    tech: ['React', 'Node.js', 'Database'],
+    id: '02',
+    title: 'Erlbrew Messenger Bot',
+    desc: 'Chatbot that answers café questions, takes event bookings and prices orders from the live POS menu.',
+    Icon: MessageCircle,
+    github: 'https://github.com/ctoswar/erlbrew-bot',
+    tech: ['Python', 'FastAPI', 'Ollama', 'SQLite', 'Docker'],
   },
   {
-    id: 3,
-    title: 'Attendance Record — RPI4',
-    category: 'IoT System',
-    year: '2023',
-    desc: 'A Raspberry Pi 4 powered attendance tracking system using hardware integration for real-time employee or student attendance logging.',
-    color: '#3ecf8e',
-    accent: '#1a4a3a',
-    emoji: '📡',
-    github: 'https://github.com/ctoswar/attendance-record-using-RPI4',
-    tech: ['Python', 'Raspberry Pi', 'IoT'],
+    id: '03',
+    title: 'Sidelines',
+    desc: 'Pickleball tournament app with scheduling, live scoring, standings and QR court assignments.',
+    Icon: Trophy,
+    github: 'https://github.com/ctoswar/sidelines',
+    tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Drizzle'],
   },
   {
-    id: 4,
-    title: 'Encrypt Application',
-    category: 'Security App',
-    year: '2023',
-    desc: 'A data encryption application that secures sensitive information using cryptographic algorithms — built for privacy-first workflows.',
-    color: '#111614',
-    accent: '#3ecf8e',
-    emoji: '🔒',
-    github: 'https://github.com/ctoswar/encryptApplication',
-    tech: ['Encryption', 'Security', 'App Dev'],
+    id: '04',
+    title: 'Erlbrew Café Website',
+    desc: 'Japanese-inspired café website with a full menu and a gallery admin panel.',
+    Icon: Coffee,
+    github: 'https://github.com/ctoswar/erlbrewcafewebsite',
+    tech: ['React', 'Vite', 'Tailwind', 'Node.js', 'MySQL'],
+  },
+  {
+    id: '05',
+    title: 'Cryptography System',
+    desc: 'A co-authored thesis cipher rebuilt with AES-256-CTR and HMAC-SHA256, with a web UI and CLI. Educational project.',
+    Icon: LockKeyhole,
+    github: 'https://github.com/ctoswar/cryptography-system-main',
+    tech: ['Python', 'Flask', 'AES', 'HMAC'],
   },
 ];
 
-export default function Work() {
-  const [hovered, setHovered] = useState(null);
+const iconMotion = {
+  whileHover: { y: -3, rotate: -7 },
+  whileFocus: { y: -3, rotate: -7 },
+  transition: { type: 'spring', stiffness: 360, damping: 16 },
+};
 
+export default function Work() {
   return (
     <section id="work" className="work">
       <div className="work-header">
-        <p className="section-label">Portfolio</p>
-        <h2 className="section-title">
-          Selected <em>work</em>
-        </h2>
-        <p className="work-sub">Real projects. Real code. View them all on GitHub.</p>
+        <p className="section-label">A few things we’ve made</p>
+        <h2 className="section-title">Selected <em>work</em></h2>
+        <p className="work-sub">Small teams, real problems, carefully made software.</p>
       </div>
 
       <div className="projects-list">
-        {PROJECTS.map((proj) => (
-          <div
-            key={proj.id}
-            className={`project-row ${hovered === proj.id ? 'active' : ''}`}
-            onMouseEnter={() => setHovered(proj.id)}
-            onMouseLeave={() => setHovered(null)}
-          >
+        {PROJECTS.map(({ id, title, desc, Icon, github, tech }) => (
+          <article className="project-row" key={id}>
             <div className="project-meta">
-              <span className="project-num">0{proj.id}</span>
-              <span className="project-cat">{proj.category}</span>
+              <span className="project-num">{id}</span>
+              <motion.span {...iconMotion} className="project-icon icon-motion">
+                <Icon size={23} strokeWidth={1.6} aria-hidden="true" />
+              </motion.span>
             </div>
 
             <div className="project-info">
-              <h3 className="project-title">{proj.title}</h3>
-              <p className="project-desc">{proj.desc}</p>
-              <div className="project-tech">
-                {proj.tech.map(t => (
-                  <span className="tech-badge" key={t}>{t}</span>
+              <h3 className="project-title">{title}</h3>
+              <p className="project-desc">{desc}</p>
+              <div className="project-tech" aria-label="Technologies used">
+                {tech.map((technology) => (
+                  <span className="tech-badge" key={technology}>{technology}</span>
                 ))}
               </div>
             </div>
 
-            <div className="project-right">
-              <div
-                className="project-preview"
-                style={{ background: proj.color }}
-              >
-                <span style={{ fontSize: '2.2rem' }}>{proj.emoji}</span>
-                <div className="preview-dot" style={{ background: proj.accent }} />
-              </div>
-              <div className="project-links">
-                <span className="project-year">{proj.year}</span>
-                <a
-                  href={proj.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="github-link"
-                  title="View on GitHub"
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                  </svg>
-                  GitHub
-                </a>
-              </div>
-            </div>
-          </div>
+            <a
+              href={github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="github-link"
+              aria-label={`View ${title} on GitHub (opens in a new tab)`}
+            >
+              <SiGithub aria-hidden="true" />
+              <span>View repository</span>
+            </a>
+          </article>
         ))}
       </div>
 
@@ -123,9 +102,9 @@ export default function Work() {
           rel="noopener noreferrer"
           className="btn-primary"
         >
-          View All on GitHub →
+          View all on GitHub <SiGithub aria-hidden="true" />
         </a>
-        <a href="#contact" className="btn-ghost">Start Your Project</a>
+        <a href="#contact" className="btn-ghost">Start your project</a>
       </div>
     </section>
   );

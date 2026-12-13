@@ -1,10 +1,25 @@
 import { useState, useRef } from 'react';
 import emailjs from '@emailjs/browser';
+import { motion } from 'motion/react';
+import { AlertTriangle, Check } from 'lucide-react';
+import { SiBehance, SiFacebook, SiInstagram, SiLinkedin } from 'react-icons/si';
 import './Contact.css';
 
 const EMAILJS_SERVICE_ID  = process.env.REACT_APP_EMAILJS_SERVICE_ID;
 const EMAILJS_TEMPLATE_ID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
 const EMAILJS_PUBLIC_KEY  = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
+const SOCIAL_LINKS = [
+  { label: 'Facebook', href: 'https://www.facebook.com/Duncan123Delacruz/', Icon: SiFacebook },
+  { label: 'Instagram', href: 'https://www.instagram.com/delacruzduncan/', Icon: SiInstagram },
+  { label: 'Behance', href: 'https://www.behance.net/', Icon: SiBehance },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/', Icon: SiLinkedin },
+];
+
+const iconMotion = {
+  whileHover: { y: -3, rotate: -7 },
+  whileFocus: { y: -3, rotate: -7 },
+  transition: { type: 'spring', stiffness: 360, damping: 16 },
+};
 
 export default function Contact() {
   const formRef = useRef(null);
@@ -63,19 +78,15 @@ export default function Contact() {
           </div>
           <div className="contact-detail">
             <span className="detail-label">Based In</span>
-            <span className="detail-value">Philippines 🇵🇭 — Remote Worldwide</span>
+            <span className="detail-value">Philippines — Remote Worldwide</span>
           </div>
         </div>
 
         <div className="contact-socials">
-          {[
-            { label: 'Facebook',  href: 'https://www.facebook.com/profile.php?id=61573341311557' },
-            { label: 'Instagram', href: 'https://www.instagram.com/' },
-            { label: 'Behance',   href: 'https://www.behance.net/' },
-            { label: 'LinkedIn',  href: 'https://www.linkedin.com/' },
-          ].map(s => (
-            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="social-link">
-              {s.label}
+          {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="social-link">
+              <Icon aria-hidden="true" />
+              <span>{label}</span>
             </a>
           ))}
         </div>
@@ -84,7 +95,11 @@ export default function Contact() {
       <div className="contact-right">
         {status === 'success' ? (
           <div className="form-success">
-            <div className="success-icon">✓</div>
+            <div className="success-icon">
+              <motion.span {...iconMotion} className="icon-motion">
+                <Check size={30} strokeWidth={1.8} aria-hidden="true" />
+              </motion.span>
+            </div>
             <h3>Message sent!</h3>
             <p>We'll get back to you within 24 hours. Excited to collaborate!</p>
             <button className="btn-primary" onClick={() => setStatus('idle')}>Send Another</button>
@@ -94,8 +109,12 @@ export default function Contact() {
 
             {status === 'error' && (
               <div className="form-error">
-                ⚠ Something went wrong. Please email us directly at{' '}
+                <motion.span {...iconMotion} className="icon-motion">
+                  <AlertTriangle size={18} aria-hidden="true" />
+                </motion.span>
+                <span>Something went wrong. Please email us directly at{' '}
                 <a href="mailto:codigitalccc@gmail.com">codigitalccc@gmail.com</a>
+                </span>
               </div>
             )}
 

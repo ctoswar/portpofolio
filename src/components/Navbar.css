@@ -7,14 +7,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 24px 48px;
+  padding: 21px 7vw;
   transition: all var(--transition);
 }
 
 .navbar.scrolled {
   background: rgba(240, 240, 232, 0.92);
   backdrop-filter: blur(16px);
-  padding: 16px 48px;
+  padding: 14px 7vw;
   box-shadow: 0 2px 30px rgba(26, 74, 58, 0.12);
 }
 
@@ -47,8 +47,9 @@
 
 .nav-link {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.055em;
   text-transform: uppercase;
   color: var(--ink-soft);
   position: relative;
@@ -76,8 +77,9 @@
 
 .nav-cta {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   background: var(--ink);
   color: var(--green-neon);
@@ -98,7 +100,7 @@
   gap: 5px;
   background: none;
   border: none;
-  cursor: none;
+  cursor: pointer;
   padding: 4px;
 }
 

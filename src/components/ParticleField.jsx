@@ -10,7 +10,7 @@ function randomBetween(a, b) {
   return a + Math.random() * (b - a);
 }
 
-export default function ParticleField({ density = 60 }) {
+export default function ParticleField({ density = 16 }) {
   const containerRef = useRef(null);
 
   useEffect(() => {
@@ -21,16 +21,14 @@ export default function ParticleField({ density = 60 }) {
     for (let i = 0; i < density; i++) {
       const dot = document.createElement('span');
       dot.className = 'particle-dot';
-      const size = randomBetween(4, 22);
+      const size = randomBetween(2, 7);
       dot.style.cssText = `
         width: ${size}px;
         height: ${size}px;
         left: ${randomBetween(0, 100)}%;
         top: ${randomBetween(0, 100)}%;
         background: ${COLORS[Math.floor(Math.random() * COLORS.length)]};
-        animation-delay: ${randomBetween(0, 6)}s;
-        animation-duration: ${randomBetween(4, 9)}s;
-        opacity: ${randomBetween(0.3, 0.9)};
+        opacity: ${randomBetween(0.12, 0.26)};
       `;
       container.appendChild(dot);
     }

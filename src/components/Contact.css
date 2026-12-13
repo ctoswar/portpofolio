@@ -39,10 +39,11 @@
 
 .detail-label {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--green-mid);
+  color: var(--green-light);
 }
 
 .detail-value {
@@ -62,15 +63,24 @@ a.detail-value:hover {
 }
 
 .social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
   text-transform: uppercase;
   color: var(--green-light);
   border: 1px solid rgba(168, 237, 203, 0.25);
   padding: 8px 16px;
   border-radius: var(--radius-pill);
   transition: color var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.social-link svg {
+  width: 14px;
+  height: 14px;
 }
 
 .social-link:hover {
@@ -108,8 +118,9 @@ a.detail-value:hover {
 
 .form-group label {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--green-deep);
 }
@@ -173,6 +184,9 @@ a.detail-value:hover {
 }
 
 .form-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
   background: #fff3f3;
   border: 1px solid #ffb3b3;
   color: #c0392b;
@@ -211,7 +225,6 @@ a.detail-value:hover {
   border-radius: 50%;
   background: var(--green-deep);
   color: var(--green-neon);
-  font-size: 2rem;
   display: flex;
   align-items: center;
   justify-content: center;

@@ -1,9 +1,14 @@
 import './Marquee.css';
 
 const ITEMS = [
-  'Web Design', '✦', 'Development', '✦', 'Brand Strategy', '✦',
-  'UI / UX', '✦', 'E-Commerce', '✦', 'Landing Pages', '✦',
-  'Digital Identity', '✦', 'React Apps', '✦',
+  'Web Design',
+  'Development',
+  'Brand Strategy',
+  'UI / UX',
+  'E-Commerce',
+  'Landing Pages',
+  'Digital Identity',
+  'React Apps',
 ];
 
 export default function Marquee() {
@@ -12,8 +17,9 @@ export default function Marquee() {
     <div className="marquee-wrapper">
       <div className="marquee-track">
         {doubled.map((item, i) => (
-          <span key={i} className={item === '✦' ? 'marquee-dot' : 'marquee-item'}>
-            {item}
+          <span className="marquee-entry" key={`${item}-${i}`}>
+            <span className="marquee-item">{item}</span>
+            <span className="marquee-dot" aria-hidden="true" />
           </span>
         ))}
       </div>

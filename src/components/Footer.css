@@ -38,10 +38,11 @@
 
 .footer-tagline {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--green-mid);
+  color: var(--green-light);
 }
 
 .footer-nav {
@@ -57,17 +58,26 @@
 
 .footer-nav-heading {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.2em;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--green-mid);
+  color: var(--green-light);
   margin-bottom: 4px;
 }
 
 .footer-nav-col a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-size: 0.9rem;
   color: var(--green-light);
   transition: color var(--transition);
+}
+
+.footer-nav-col a svg {
+  width: 14px;
+  height: 14px;
 }
 
 .footer-nav-col a:hover {
@@ -85,9 +95,9 @@
 
 .footer-bottom p {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  color: rgba(168, 237, 203, 0.45);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: rgba(168, 237, 203, 0.72);
 }
 
 @media (max-width: 768px) {
